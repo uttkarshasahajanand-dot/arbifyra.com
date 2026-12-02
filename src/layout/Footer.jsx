@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, Clock, MapPin, Facebook, Twitter, Linkedin } from 'lucide-react'
+import { Mail, Clock, Facebook, Twitter, Linkedin } from 'lucide-react'
 import Logo from '../components/Logo'
 import { brand } from '../brand'
 import { footerServices } from '../content/site'
@@ -53,10 +53,6 @@ export default function Footer() {
               <li className="flex gap-2.5">
                 <Mail size={15} className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />
                 <a href={`mailto:${O.footer.email}`} className="break-all hover:text-gold-light">{O.footer.email}</a>
-              </li>
-              <li className="flex gap-2.5">
-                <MapPin size={15} className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />
-                <span>{O.footer.address}</span>
               </li>
               <li className="flex gap-2.5">
                 <Clock size={15} className="mt-1 shrink-0 text-gold-light" aria-hidden="true" />

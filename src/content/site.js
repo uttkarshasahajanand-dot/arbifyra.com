@@ -267,7 +267,6 @@ export const contactPage = {
   intro: "Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
   formTitle: 'Send Us a Message',
   emailNote: 'Send us an email anytime',
-  addressNote: 'Visit our office',
   hoursNote: "We're here to help",
   quick: [
     { title: 'Quick Response', text: 'We typically respond to all inquiries within 24 hours. For urgent matters, please reach out to us directly.' },

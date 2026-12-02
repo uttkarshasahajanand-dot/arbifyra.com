@@ -9,6 +9,4 @@ export const brand = {
     { days: 'Saturday', time: '10:00 AM - 4:00 PM' },
     { days: 'Sunday', time: 'Closed' },
   ],
-  addressLines: ['531A Upper Cross Street', '#04-95 Hong Lim Complex', 'Singapore-051531'],
-  address: '531A Upper Cross Street, #04-95 Hong Lim Complex, Singapore-051531',
 }

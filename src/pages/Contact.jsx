@@ -1,4 +1,4 @@
-import { Mail, Clock, MapPin, Phone, Facebook, Twitter, Linkedin } from 'lucide-react'
+import { Mail, Clock, Phone, Facebook, Twitter, Linkedin } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
 import PageHero from '../components/PageHero'
 import ConfigForm from '../components/ConfigForm'
@@ -9,7 +9,7 @@ import { O } from '../content/original'
 import { contactFaqs } from '../content/site'
 
 const c = O.contact
-const icons = { Phone, Email: Mail, Address: MapPin, 'Business Hours': Clock }
+const icons = { Phone, Email: Mail, 'Business Hours': Clock }
 const socials = [['Facebook', Facebook], ['Twitter', Twitter], ['LinkedIn', Linkedin]]
 
 export default function Contact() {
@@ -40,13 +40,6 @@ export default function Contact() {
                 )
               })}
             </dl>
-
-            <div className="mt-10">
-              <h2 className="font-display text-xl">{c.findUs.title}</h2>
-              <div className="mt-4 border border-rule bg-paper p-2">
-                <iframe title={c.findUs.mapTitle} src={c.findUs.map} loading="lazy" className="h-60 w-full border-0" />
-              </div>
-            </div>
 
             <div className="mt-10">
               <h2 className="font-display text-xl">{c.followUs}</h2>

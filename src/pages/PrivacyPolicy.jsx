@@ -26,8 +26,7 @@ export default function PrivacyPolicy() {
               <p>{O.privacy.contactLead}</p>
               <p className="mt-3 border-l-2 border-gold pl-4">
                 Email: <a className="underline decoration-gold underline-offset-4" href={`mailto:${brand.email}`}>{brand.email}</a><br />
-                Phone: {O.privacy.phone}<br />
-                Address: {brand.address}
+                Phone: {O.privacy.phone}
               </p>
             </section>
           </div>
