@@ -1,0 +1,7 @@
+<svg width="300" height="48" viewBox="0 0 300 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbifyra">
+  <path d="M6 44V22C6 11.5 14 4 24 4s18 7.5 18 18v22z" fill="#145743"/>
+  <path d="M15 37L24 13l9 24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18.5 29h11" stroke="#e3c57e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M24 5.8l1.9 2.4-1.9 2.4-1.9-2.4z" fill="#e3c57e"/>
+  <text x="58" y="31" font-family="Fraunces, 'Playfair Display', Georgia, serif" font-size="20" font-weight="500" letter-spacing="4.8" fill="#172B25">ARBI<tspan font-style="italic" fill="#85651d" letter-spacing="4">FYRA</tspan></text>
+</svg>
