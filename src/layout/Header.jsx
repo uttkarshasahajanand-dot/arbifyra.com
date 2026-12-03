@@ -16,11 +16,31 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const reduce = useReducedMotion()
+  const [dd, setDd] = useState(false) // desktop Services dropdown
   const btnRef = useRef(null)
   const firstLink = useRef(null)
+  const ddRef = useRef(null)
 
-  // close on route change
-  useEffect(() => setOpen(false), [pathname])
+  // close drawer and dropdown on route change
+  useEffect(() => {
+    setOpen(false)
+    setDd(false)
+  }, [pathname])
+
+  // dropdown: Escape and outside click close it
+  useEffect(() => {
+    if (!dd) return undefined
+    const onKey = (e) => e.key === 'Escape' && setDd(false)
+    const onDown = (e) => {
+      if (ddRef.current && !ddRef.current.contains(e.target)) setDd(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [dd])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -58,18 +78,26 @@ export default function Header() {
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-10">
           {nav.map((item) =>
             item.children ? (
-              <div key={item.to} className="group relative flex items-center">
-                <NavLink to={item.to} end className={linkCls}>
+              <div
+                key={item.to}
+                ref={ddRef}
+                className="relative flex items-center"
+                onMouseEnter={() => setDd(true)}
+                onMouseLeave={() => setDd(false)}
+                onFocus={() => setDd(true)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDd(false)}
+              >
+                <NavLink to={item.to} end className={linkCls} aria-haspopup="true" aria-expanded={dd} onClick={() => setDd(false)}>
                   <span className="inline-flex items-center gap-1.5">
                     {item.label}
-                    <ChevronDown size={12} className="transition-transform duration-500 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+                    <ChevronDown size={12} className={`transition-transform duration-500 ${dd ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </span>
                 </NavLink>
-                <div className="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className={`absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 transition-all duration-300 ${dd ? 'visible opacity-100' : 'invisible opacity-0'}`}>
                   <ul className="border border-rule bg-paper p-2 shadow-[0_18px_40px_-20px_rgba(20,32,26,0.35)]">
                     {services.map((s) => (
                       <li key={s.slug}>
-                        <Link to={`/service/${s.slug}`} className="flex items-baseline gap-3 px-4 py-3 text-[0.95rem] text-ink transition-colors hover:bg-cream hover:text-emerald">
+                        <Link to={`/service/${s.slug}`} onClick={(e) => { setDd(false); e.currentTarget.blur() }} className="flex items-baseline gap-3 px-4 py-3 text-[0.95rem] text-ink transition-colors hover:bg-cream hover:text-emerald">
                           <span className="w-6 font-display text-gold-deep">{s.numeral}</span>
                           {s.title}
                         </Link>
@@ -118,7 +146,7 @@ export default function Header() {
               <ul className="divide-y divide-rule border-y border-rule">
                 {nav.map((item, i) => (
                   <li key={item.to}>
-                    <Link ref={i === 0 ? firstLink : undefined} to={item.to} className="flex items-baseline gap-4 py-4 font-display text-3xl text-ink hover:text-emerald">
+                    <Link ref={i === 0 ? firstLink : undefined} to={item.to} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-4 font-display text-3xl text-ink hover:text-emerald">
                       <span className="w-10 text-lg text-gold-deep">{['i', 'ii', 'iii', 'iv', 'v'][i]}</span>
                       {item.label}
                     </Link>
@@ -126,7 +154,7 @@ export default function Header() {
                       <ul className="mb-4 ml-14 space-y-1 border-l border-gold/60 pl-5">
                         {services.map((s) => (
                           <li key={s.slug}>
-                            <Link to={`/service/${s.slug}`} className="block py-1.5 text-[0.98rem] text-ink-soft hover:text-emerald">{s.title}</Link>
+                            <Link to={`/service/${s.slug}`} onClick={() => setOpen(false)} className="block py-1.5 text-[0.98rem] text-ink-soft hover:text-emerald">{s.title}</Link>
                           </li>
                         ))}
                       </ul>
@@ -134,7 +162,7 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
-              <Link to="/quote" className="btn-solid mt-8 self-start">Get Quote</Link>
+              <Link to="/quote" onClick={() => setOpen(false)} className="btn-solid mt-8 self-start">Get Quote</Link>
             </nav>
           </motion.div>
         ) : null}
