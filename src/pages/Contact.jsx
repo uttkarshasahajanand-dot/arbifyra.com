@@ -1,6 +1,7 @@
 import { Mail, Clock, Phone, Facebook, Twitter, Linkedin } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
 import PageHero from '../components/PageHero'
+import ContactMap from '../components/ContactMap'
 import ConfigForm from '../components/ConfigForm'
 import Accordion from '../components/Accordion'
 import { Eyebrow, Reveal } from '../components/ui'
@@ -40,6 +41,11 @@ export default function Contact() {
                 )
               })}
             </dl>
+
+            <div className="mt-10">
+              <h2 className="font-display text-xl">Find Us</h2>
+              <ContactMap className="mt-4 border border-rule" />
+            </div>
 
             <div className="mt-10">
               <h2 className="font-display text-xl">{c.followUs}</h2>

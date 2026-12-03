@@ -1,17 +1,16 @@
 // Service pages. The content follows the original Admontra website's service pages, with the brand name changed.
-const u = (id, w = 900) => `https://images.unsplash.com/${id}?w=${w}&q=70&auto=format&fit=crop`
 
 export const images = {
-  hero: u('photo-1501504905252-473c47e087f8', 1000),
-  studio: u('photo-1522071820081-009f0129c71c', 900),
-  desk: u('photo-1498050108023-c5249f4df085', 900),
-  analytics: u('photo-1551288049-bebda4e38f71', 900),
-  plan: u('photo-1519389950473-47ba0277781c', 900),
-  search: u('photo-1551650975-87deedd944c3', 900),
-  social: u('photo-1611224923853-80b023f02d71', 900),
-  money: u('photo-1554224155-6726b3ff858f', 900),
-  growth: u('photo-1460925895917-afdab827c52f', 900),
-  meeting: u('photo-1556761175-5973dc0f32e7', 900),
+  hero: '/images/arbifyra/map-hero.jpg',
+  studio: '/images/arbifyra/map-studio.jpg',
+  desk: '/images/arbifyra/map-desk.jpg',
+  analytics: '/images/arbifyra/map-analytics.jpg',
+  plan: '/images/arbifyra/map-plan.jpg',
+  search: '/images/arbifyra/map-search.jpg',
+  social: '/images/arbifyra/map-social.jpg',
+  money: '/images/arbifyra/map-money.jpg',
+  growth: '/images/arbifyra/map-growth.jpg',
+  meeting: '/images/arbifyra/map-meeting.jpg',
 }
 
 const monetisationStack = {
