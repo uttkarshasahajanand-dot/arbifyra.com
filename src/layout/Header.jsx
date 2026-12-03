@@ -7,7 +7,7 @@ import { nav } from '../content/site'
 import { services } from '../content/services'
 
 const linkCls = ({ isActive }) =>
-  `relative py-2 text-[0.72rem] font-medium uppercase tracking-nav transition-colors duration-500 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-500 ${
+  `relative inline-flex h-10 items-center text-[0.72rem] font-medium uppercase tracking-nav transition-colors duration-500 after:absolute after:bottom-1 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-500 ${
     isActive ? 'text-emerald after:w-full' : 'text-ink after:w-0 hover:text-emerald hover:after:w-full'
   }`
 
@@ -55,10 +55,10 @@ export default function Header() {
           <Logo size={38} />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-10">
           {nav.map((item) =>
             item.children ? (
-              <div key={item.to} className="group relative">
+              <div key={item.to} className="group relative flex items-center">
                 <NavLink to={item.to} end className={linkCls}>
                   <span className="inline-flex items-center gap-1.5">
                     {item.label}
@@ -87,7 +87,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link to="/quote" className="btn-outline hidden px-5 py-2.5 lg:inline-flex">
+          <Link to="/quote" className="btn-outline hidden h-10 px-5 py-0 lg:inline-flex">
             Get Quote
           </Link>
           <button
